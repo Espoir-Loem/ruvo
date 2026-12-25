@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: llm-proxy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/liveliness
+    envVars:
+      - key: LITELLM_MASTER_KEY
+        generateValue: true
+      - key: OLLAMA_API_BASE
+        sync: false # set https://xxxx.ngrok-free.app/v1
+      - key: OLLAMA_API_KEY
+        value: ollama
