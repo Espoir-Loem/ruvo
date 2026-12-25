@@ -1,0 +1,8 @@
+[project]
+name = "ruvo"
+version = "0.1.0"
+description = "LiteLLM gateway for routing Claude Code and OpenCode to Ollama behind a fixed Render URL"
+requires-python = ">=3.12"
+dependencies = [
+    "litellm[proxy]==1.115.0",
+]
