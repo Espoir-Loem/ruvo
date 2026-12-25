@@ -21,7 +21,7 @@ The ngrok warning header is added by the proxy, so a free ngrok domain works.
 | `config.yaml` | LiteLLM routes and settings |
 | `Dockerfile` | Image for Render (dependencies installed with uv) |
 | `.dockerignore` | Keeps local/secret files out of the Docker build context |
-| `requirements.txt` | Pinned `litellm[proxy]` |
+| `pyproject.toml` / `uv.lock` | Pinned `litellm[proxy]` (uv) |
 | `render.yaml` | Optional Render blueprint |
 | `.env.example` | Example local environment variables |
 | `tests/fake_ollama.py` | Local fake Ollama (checks the ngrok header) |
@@ -120,8 +120,7 @@ Use a reserved ngrok domain (free with an ngrok account): the URL stays the same
 ## Local test
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+uv sync --python 3.12
 
 # Terminal 1: fake Ollama on port 8001
 .venv/bin/python tests/fake_ollama.py 8001
@@ -141,7 +140,7 @@ curl -s http://127.0.0.1:4000/v1/chat/completions \
   -d '{"model":"qwen3:8b","messages":[{"role":"user","content":"hi"}],"stream":false}'
 ```
 
-Quick automated check (after deps are installed in `.venv`):
+Quick automated check (after `uv sync`):
 
 ```bash
 ./tests/smoke_test.sh
